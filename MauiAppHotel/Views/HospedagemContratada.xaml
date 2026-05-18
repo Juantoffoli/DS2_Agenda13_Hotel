@@ -1,0 +1,33 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotel.Views.HospedagemContratada"
+             Title="Hospedagem Contratada">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label Text="Reserva Confirmada!"
+               FontSize="24"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Label Text="{Binding QuartoSelecionado.Nome}"
+               FontSize="18"
+               HorizontalOptions="Center" />
+
+        <Label Text="{Binding DataCheckIn, StringFormat='Check-in: {0:dd/MM/yyyy}'}"
+               FontSize="16" />
+
+        <Label Text="{Binding DataCheckOut, StringFormat='Check-out: {0:dd/MM/yyyy}'}"
+               FontSize="16" />
+
+        <Label Text="{Binding QntAdultos, StringFormat='Adultos: {0}'}"
+               FontSize="16" />
+
+        <Label Text="{Binding QntCriancas, StringFormat='Crianças: {0}'}"
+               FontSize="16" />
+
+        <Button Text="Voltar"
+                Clicked="OnVoltarClicked"
+                BackgroundColor="Purple"
+                TextColor="White" />
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,40 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotel.Views.ContratacaoHospedagem"
+             Title="Contratação de Hospedagem">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Nome do hóspede -->
+            <Entry Placeholder="Digite seu nome"
+                   Text="{Binding NomeHospede}" />
+
+            <!-- Escolher data de entrada -->
+            <DatePicker Date="{Binding DataEntrada}"
+                        Format="dd/MM/yyyy"
+                        MinimumDate="{x:Static sys:DateTime.Today}" />
+
+            <!-- Escolher quantidade de dias -->
+            <Stepper Minimum="1"
+                     Maximum="30"
+                     Increment="1"
+                     Value="{Binding QuantidadeDias}" />
+
+            <Label Text="{Binding QuantidadeDias, StringFormat='Dias: {0}'}"
+                   FontSize="18" />
+
+            <!-- Escolher tipo de quarto -->
+            <Picker Title="Selecione o tipo de quarto"
+                    ItemsSource="{Binding TiposQuarto}"
+                    SelectedItem="{Binding QuartoSelecionado}" />
+
+            <!-- Botão de confirmar -->
+            <Button Text="Confirmar Reserva"
+                    Command="{Binding ConfirmarReservaCommand}"
+                    BackgroundColor="Purple"
+                    TextColor="White" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
